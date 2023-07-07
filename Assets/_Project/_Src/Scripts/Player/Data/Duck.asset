@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a75ef1d8cce49b3aa8237a86f968dbc, type: 3}
   m_Name: Duck
   m_EditorClassIdentifier: 
-  <MoveSpeed>k__BackingField: 0
+  <MoveSpeed>k__BackingField: 7

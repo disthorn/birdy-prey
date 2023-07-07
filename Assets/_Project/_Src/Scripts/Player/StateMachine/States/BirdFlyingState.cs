@@ -20,7 +20,7 @@ namespace Gmtk23.Player
 
         private void Move()
         {
-            _controller.transform.Translate(_input.MoveInputNorm * (0.01f * _data.MoveSpeed));
+            _controller.SetVelocity(_input.MoveInputNorm * _data.MoveSpeed);
         }
     }
 }

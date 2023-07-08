@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ShotActivate
   m_EditorClassIdentifier: 
   guid: 
-  _fps: 16
+  _fps: 12
   position: {x: 0, y: 0}
   _cels:
   - _sprite: {fileID: -198319164, guid: 9f1665885aece984cabcdd2352abee64, type: 3}

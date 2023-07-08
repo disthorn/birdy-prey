@@ -7,5 +7,14 @@ namespace Gmtk23.Player
     {
         [field: SerializeField]
         public int MoveSpeed { get; private set; }
+
+        [field: SerializeField]
+        public PlayerStats Stats { get; private set; }
+    }
+
+    [System.Serializable]
+    public struct PlayerStats
+    {
+        public int lives;
     }
 }

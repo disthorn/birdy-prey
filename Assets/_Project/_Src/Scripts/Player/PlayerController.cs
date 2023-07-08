@@ -8,16 +8,24 @@ namespace Gmtk23.Player
         [SerializeField]
         private PlayerData _data;
 
-        private BirdStateMachine _stateMachine;
+        private PlayerStateMachine _stateMachine;
 
         private CelAnimator _animator;
+
+        private PlayerStats _stats;
+
+        [SerializeField]
+        private PlayerState _state;
 
         public Vector2 Velocity { get; private set; }
 
         private void Awake()
         {
-            _stateMachine = new BirdStateMachine(this, _data);
+            _stateMachine = new PlayerStateMachine(this, _data);
             _animator = GetComponent<CelAnimator>();
+            _stats = _data.Stats;
+
+            _state = PlayerState.Alive;
         }
 
         private void Update()
@@ -25,6 +33,11 @@ namespace Gmtk23.Player
             _stateMachine.State.Update();
 
             Move();
+
+            if (_stats.lives <= 0)
+            {
+                _state = PlayerState.Dead;
+            }
         }
 
         private void FixedUpdate()
@@ -53,6 +66,14 @@ namespace Gmtk23.Player
         public void SetVelocityY(float newVel)
         {
             Velocity = new Vector2(Velocity.x, newVel);
+        }
+
+        public void DeductLives() => _stats.lives--;
+
+        public enum PlayerState
+        {
+            Alive,
+            Dead
         }
     }
 }

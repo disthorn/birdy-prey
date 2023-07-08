@@ -5,7 +5,7 @@ namespace Gmtk23.Player
     public sealed class BirdFlyingState : BirdState
     {
         public BirdFlyingState(
-            BirdStateMachine stateMachine,
+            PlayerStateMachine stateMachine,
             PlayerController controller,
             PlayerData data,
             InputManager input

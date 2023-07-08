@@ -4,13 +4,13 @@ namespace Gmtk23.Player
 {
     public class BirdState : IState
     {
-        protected BirdStateMachine _stateMachine;
+        protected PlayerStateMachine _stateMachine;
         protected PlayerController _controller;
         protected PlayerData _data;
         protected InputManager _input;
 
         public BirdState(
-            BirdStateMachine stateMachine,
+            PlayerStateMachine stateMachine,
             PlayerController controller,
             PlayerData data,
             InputManager input
@@ -29,16 +29,5 @@ namespace Gmtk23.Player
         public virtual void Update() { }
 
         public virtual void FixedUpdate() { }
-    }
-
-    public interface IState
-    {
-        public void Enter();
-
-        public void Exit();
-
-        public void Update();
-
-        public void FixedUpdate();
     }
 }

@@ -48,7 +48,7 @@ namespace Gmtk23.Hunter
             {
                 if (coll.CompareTag("Player"))
                 {
-                    Debug.Log("Hit Player!");
+                    coll.GetComponent<Player.PlayerController>().DeductLives();
                 }
             }
 

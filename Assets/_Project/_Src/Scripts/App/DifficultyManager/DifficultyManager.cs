@@ -11,6 +11,10 @@ namespace Gmtk23
 
         private bool _rise;
 
+        public delegate void DifficultyEventHandler(DifficultyEventArgs args);
+
+        public event DifficultyEventHandler DifficultyChanged;
+
         public void StartDifficultyRise()
         {
             StartCoroutine(CalculateDifficulty());
@@ -29,10 +33,22 @@ namespace Gmtk23
 
             Difficulty += 0.1f;
 
+            DifficultyChanged?.Invoke(new DifficultyEventArgs(Difficulty));
+
             if (_rise)
             {
                 StartCoroutine(CalculateDifficulty());
             }
         }
+    }
+
+    public class DifficultyEventArgs
+    {
+        public DifficultyEventArgs(float difficulty)
+        {
+            Difficulty = difficulty;
+        }
+
+        public float Difficulty;
     }
 }

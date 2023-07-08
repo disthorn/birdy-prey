@@ -13,3 +13,5 @@ MonoBehaviour:
   m_Name: Duck
   m_EditorClassIdentifier: 
   <MoveSpeed>k__BackingField: 7
+  <Stats>k__BackingField:
+    lives: 3

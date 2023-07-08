@@ -1,8 +1,8 @@
 ﻿namespace Gmtk23.Player
 {
-    public sealed class BirdStateMachine
+    public sealed class PlayerStateMachine
     {
-        public BirdFlyingState FlyingState { get; private set; }
+        public BirdFlyingState FlyingState { get; }
 
         public IState State { get; private set; }
 
@@ -19,7 +19,7 @@
             State.Enter();
         }
 
-        public BirdStateMachine(PlayerController controller, PlayerData data)
+        public PlayerStateMachine(PlayerController controller, PlayerData data)
         {
             FlyingState = new BirdFlyingState(this, controller, data, Input.InputManager.Instance);
 

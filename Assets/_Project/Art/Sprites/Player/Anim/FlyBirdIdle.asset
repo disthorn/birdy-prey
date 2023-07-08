@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FlyBirdIdle
   m_EditorClassIdentifier: 
   guid: 
-  _fps: 8
+  _fps: 6
   position: {x: 0, y: 0}
   _cels:
   - _sprite: {fileID: -695955693, guid: 1fa1df6eeafa1294da41e688ce2021c2, type: 3}

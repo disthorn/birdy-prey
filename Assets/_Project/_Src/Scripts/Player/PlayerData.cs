@@ -16,5 +16,6 @@ namespace Gmtk23.Player
     public struct PlayerStats
     {
         public int lives;
+        public int score;
     }
 }

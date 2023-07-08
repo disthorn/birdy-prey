@@ -14,6 +14,9 @@ namespace Gmtk23.Hunter
 
         public override IEnumerator Shoot()
         {
+            if (_controller.Player.State == Player.PlayerController.PlayerState.Dead)
+                yield break;
+
             Vector3 targetPos;
 
             var shot = _pool.Get();
@@ -37,7 +40,8 @@ namespace Gmtk23.Hunter
 
             yield return Helpers.GetWait(_controller.ShootCooldown);
 
-            _controller.Shoot();
+            if (_controller.Player.State != Player.PlayerController.PlayerState.Dead)
+                _controller.Shoot();
         }
 
         public override void Enter()

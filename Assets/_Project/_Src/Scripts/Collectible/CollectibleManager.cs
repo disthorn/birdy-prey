@@ -10,6 +10,8 @@ namespace Gmtk23
     {
         private ObjectPool<GameObject> _pool;
 
+        private Player.PlayerController _player;
+
         [SerializeField]
         private GameObject _collectiblePrefab;
 
@@ -20,6 +22,10 @@ namespace Gmtk23
                 OnTakeCollectibleFromPool,
                 OnReturnCollectibleToPool
             );
+
+            _player = GameObject
+                .FindGameObjectWithTag("Player")
+                .GetComponent<Player.PlayerController>();
 
             DifficultyManager.Instance.DifficultyChanged += OnDifficultyChanged;
         }
@@ -52,6 +58,9 @@ namespace Gmtk23
 
         private IEnumerator Appear()
         {
+            if (_player.State == Player.PlayerController.PlayerState.Dead)
+                yield break;
+
             var collectible = _pool.Get();
 
             var x = Random.Range(-8f, 8f);
@@ -64,7 +73,8 @@ namespace Gmtk23
 
             yield return Helpers.GetWait(cooldown);
 
-            StartCoroutine(Appear());
+            if (_player.State != Player.PlayerController.PlayerState.Dead)
+                StartCoroutine(Appear());
         }
     }
 }

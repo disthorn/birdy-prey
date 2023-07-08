@@ -28,6 +28,7 @@ namespace Gmtk23
         {
             if (other.CompareTag("Player"))
             {
+                other.GetComponent<Player.PlayerController>().AddScore();
                 OnCollected();
             }
             else if (other.CompareTag("Void"))

@@ -2,14 +2,24 @@
 
 namespace Gmtk23.Player
 {
-    public sealed class BirdFlyingState : BirdState
+    public sealed class PlayerFlyingState : PlayerState
     {
-        public BirdFlyingState(
+        public PlayerFlyingState(
             PlayerStateMachine stateMachine,
             PlayerController controller,
             PlayerData data,
             InputManager input
         ) : base(stateMachine, controller, data, input) { }
+
+        public override void Update()
+        {
+            base.Update();
+
+            if (_controller.Stats.lives == 0)
+            {
+                _stateMachine.ChangeState(_stateMachine.DeathState);
+            }
+        }
 
         public override void FixedUpdate()
         {

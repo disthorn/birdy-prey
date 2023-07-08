@@ -10,22 +10,22 @@ namespace Gmtk23.Player
 
         private PlayerStateMachine _stateMachine;
 
-        private CelAnimator _animator;
+        public CelAnimator Animator { get; private set; }
 
+        public PlayerStats Stats => _stats;
         private PlayerStats _stats;
 
-        [SerializeField]
-        private PlayerState _state;
+        public PlayerState State { get; private set; }
 
         public Vector2 Velocity { get; private set; }
 
         private void Awake()
         {
             _stateMachine = new PlayerStateMachine(this, _data);
-            _animator = GetComponent<CelAnimator>();
+            Animator = GetComponent<CelAnimator>();
             _stats = _data.Stats;
 
-            _state = PlayerState.Alive;
+            State = PlayerState.Alive;
         }
 
         private void Update()
@@ -34,9 +34,9 @@ namespace Gmtk23.Player
 
             Move();
 
-            if (_stats.lives <= 0)
+            if (Stats.lives <= 0)
             {
-                _state = PlayerState.Dead;
+                State = PlayerState.Dead;
             }
         }
 
@@ -50,7 +50,7 @@ namespace Gmtk23.Player
             transform.Translate(Velocity * Time.deltaTime);
 
             if (Velocity.x != 0)
-                _animator.flip = Mathf.Sign(Velocity.x) == 1;
+                Animator.flip = Mathf.Sign(Velocity.x) == 1;
         }
 
         public void SetVelocity(Vector2 newVel)
@@ -69,6 +69,8 @@ namespace Gmtk23.Player
         }
 
         public void DeductLives() => _stats.lives--;
+
+        public void AddScore() => _stats.score++;
 
         public enum PlayerState
         {

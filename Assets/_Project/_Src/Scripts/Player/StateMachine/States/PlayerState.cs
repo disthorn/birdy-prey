@@ -2,14 +2,14 @@
 
 namespace Gmtk23.Player
 {
-    public class BirdState : IState
+    public class PlayerState : IState
     {
         protected PlayerStateMachine _stateMachine;
         protected PlayerController _controller;
         protected PlayerData _data;
         protected InputManager _input;
 
-        public BirdState(
+        public PlayerState(
             PlayerStateMachine stateMachine,
             PlayerController controller,
             PlayerData data,

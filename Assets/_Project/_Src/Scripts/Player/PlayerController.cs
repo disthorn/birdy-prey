@@ -17,17 +17,13 @@ namespace Gmtk23.Player
 
         public PlayerState State { get; private set; }
 
-        public Vector2 Velocity => _velocity;
-        private Vector2 _velocity;
-
-        private PlayerCollision _coll;
+        public Vector2 Velocity { get; private set; }
 
         private void Awake()
         {
             _stateMachine = new PlayerStateMachine(this, _data);
             Animator = GetComponent<CelAnimator>();
             _stats = _data.Stats;
-            _coll = GetComponent<PlayerCollision>();
 
             State = PlayerState.Alive;
         }
@@ -51,11 +47,6 @@ namespace Gmtk23.Player
 
         private void Move()
         {
-            _coll.Horizontal(ref _velocity);
-
-            if (Velocity.y != 0)
-                _coll.Vertical(ref _velocity);
-
             transform.Translate(Velocity * Time.deltaTime);
 
             if (Velocity.x != 0)
@@ -64,17 +55,17 @@ namespace Gmtk23.Player
 
         public void SetVelocity(Vector2 newVel)
         {
-            _velocity = newVel;
+            Velocity = newVel;
         }
 
         public void SetVelocityX(float newVel)
         {
-            _velocity = new Vector2(newVel, Velocity.y);
+            Velocity = new Vector2(newVel, Velocity.y);
         }
 
         public void SetVelocityY(float newVel)
         {
-            _velocity = new Vector2(Velocity.x, newVel);
+            Velocity = new Vector2(Velocity.x, newVel);
         }
 
         public void DeductLives() => _stats.lives--;

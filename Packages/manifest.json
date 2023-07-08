@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.aarthificial.pixelgraphics": "https://github.com/aarthificial/pixelgraphics.git",
     "com.poxynam.celanimation": "https://github.com/poxynam/CelAnimation.git",
     "com.unity.2d.aseprite": "1.0.0",
     "com.unity.2d.pixel-perfect": "5.0.3",

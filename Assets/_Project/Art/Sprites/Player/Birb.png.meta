@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3d9df82d6fa225d4d81d3b9fdc3a1b43
+guid: 68502e2ad5afdd84fa4b047704adb97f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7647240639167449756
-    second: Leaf_0
+      213: 7252451413403397519
+    second: Birb_0
   externalObjects: {}
   serializedVersion: 12
   mipmaps:
@@ -110,13 +110,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Leaf_0
+      name: Shot_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 8
-        height: 7
+        width: 16
+        height: 16
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -124,8 +124,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c9ac18138d4702a60800000000000000
-      internalID: 7647240639167449756
+      spriteID: 653462e391fa09bd0800000000000000
+      internalID: -2625406059805260970
       vertices: []
       indices: 
       edges: []

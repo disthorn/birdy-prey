@@ -21,6 +21,7 @@ namespace Gmtk23
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode loadSceneMode)
         {
+            Debug.Log("Scene loaded");
             DifficultyManager.Instance.StartDifficultyRise();
         }
     }

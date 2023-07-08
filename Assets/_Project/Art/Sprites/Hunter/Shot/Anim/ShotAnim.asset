@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 567c7f13c97640bc8aacd5ff7efd4930, type: 3}
   m_Name: ShotAnim
   m_EditorClassIdentifier: 
-  animations: []
+  animations:
+  - {fileID: 11400000, guid: 6f25dfa3d9ed01046935f577b1acc404, type: 2}

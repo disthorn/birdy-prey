@@ -1,6 +1,7 @@
-﻿using System;
+﻿using System.Collections.Generic;
 using CelAnimation;
 using UnityEngine;
+using UnityEngine.Pool;
 
 namespace Gmtk23.Hunter
 {
@@ -10,23 +11,52 @@ namespace Gmtk23.Hunter
 
         private SpriteRenderer _sprite;
 
+        private BoxCollider2D _coll;
+
+        public bool IsFiring { get; private set; }
+
+        [SerializeField]
+        private List<Collider2D> _collisions;
+
+        private IObjectPool<GameObject> _pool;
+
         private void Awake()
         {
             _anim = GetComponent<CelAnimator>();
             _sprite = GetComponent<SpriteRenderer>();
             _sprite.enabled = false;
+            _coll = GetComponent<BoxCollider2D>();
+
+            _collisions = new List<Collider2D>();
         }
+
+        public void SetPool(IObjectPool<GameObject> pool) => _pool = pool;
 
         public void Shoot()
         {
             _sprite.enabled = true;
+            _anim.enabled = true;
+            IsFiring = true;
             _anim.Play("ShotActivate");
         }
 
         private void OnShot()
         {
+            _coll.Overlap(_collisions);
+
+            foreach (var coll in _collisions)
+            {
+                if (coll.CompareTag("Player"))
+                {
+                    Debug.Log("Hit Player!");
+                }
+            }
+
+            IsFiring = false;
+            _anim.enabled = false;
             _sprite.enabled = false;
-            Debug.Log("Was shot!");
+
+            _pool.Release(gameObject);
         }
     }
 }

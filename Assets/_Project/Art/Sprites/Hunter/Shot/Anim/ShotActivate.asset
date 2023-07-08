@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ShotActivate
   m_EditorClassIdentifier: 
   guid: 
-  _fps: 0
+  _fps: 16
   position: {x: 0, y: 0}
   _cels:
   - _sprite: {fileID: -198319164, guid: 9f1665885aece984cabcdd2352abee64, type: 3}
@@ -30,21 +30,5 @@ MonoBehaviour:
       _eventName: 
   - _sprite: {fileID: -2031522335, guid: 9f1665885aece984cabcdd2352abee64, type: 3}
     _event:
-      _sendEvent: 0
-      _eventName: 
-  - _sprite: {fileID: -1826946115, guid: 9f1665885aece984cabcdd2352abee64, type: 3}
-    _event:
-      _sendEvent: 0
-      _eventName: 
-  - _sprite: {fileID: -854989965, guid: 9f1665885aece984cabcdd2352abee64, type: 3}
-    _event:
-      _sendEvent: 0
-      _eventName: 
-  - _sprite: {fileID: 1009685611, guid: 9f1665885aece984cabcdd2352abee64, type: 3}
-    _event:
-      _sendEvent: 0
-      _eventName: 
-  - _sprite: {fileID: -1725110585, guid: 9f1665885aece984cabcdd2352abee64, type: 3}
-    _event:
-      _sendEvent: 0
-      _eventName: 
+      _sendEvent: 1
+      _eventName: OnShot

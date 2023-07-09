@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{df2e7a25-7509-4cac-8bfb-5d0b5badbbaf}">
+		<property name="assetPath">
+			<value>Collect.ogg</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>1.5</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{714b989d-8eb4-4cc6-8e14-7e3b2e096f8e}</destination>
+		</relationship>
+	</object>
+</objects>

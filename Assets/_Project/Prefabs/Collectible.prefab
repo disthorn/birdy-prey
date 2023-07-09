@@ -172,3 +172,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16852b3ef7de48049ed0e90d2c8fc0f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _collectSound:
+    Guid:
+      Data1: -1097950293
+      Data2: 1234623661
+      Data3: 1580714901
+      Data4: 206077780
+    Path: event:/Sfx/Collect
+  _jumpSound:
+    Guid:
+      Data1: 80548139
+      Data2: 1251222567
+      Data3: -1870703189
+      Data4: 682320944
+    Path: event:/Sfx/Pop

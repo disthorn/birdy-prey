@@ -95,6 +95,13 @@ MonoBehaviour:
       Data3: -668749922
       Data4: 726912386
     Path: event:/Music/Song01
+  _ambiance:
+    Guid:
+      Data1: 1883720329
+      Data2: 1180559823
+      Data3: -1950829947
+      Data4: 2050320114
+    Path: event:/Sfx/Ambiance
 --- !u!1 &4836217667522512670
 GameObject:
   m_ObjectHideFlags: 0
@@ -140,6 +147,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <Difficulty>k__BackingField: 0
+  <GameDifficulty>k__BackingField: 0
 --- !u!1 &6223139359563616867
 GameObject:
   m_ObjectHideFlags: 0

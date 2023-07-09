@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{e0f42894-a2f7-40e7-9f6b-7e98016c5dd2}">
+		<property name="assetPath">
+			<value>Fly.ogg</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>1.5</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{714b989d-8eb4-4cc6-8e14-7e3b2e096f8e}</destination>
+		</relationship>
+	</object>
+</objects>

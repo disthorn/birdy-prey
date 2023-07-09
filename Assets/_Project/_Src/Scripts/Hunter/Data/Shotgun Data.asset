@@ -16,3 +16,10 @@ MonoBehaviour:
   <DifficultyMultiplier>k__BackingField: 0.05
   <Stats>k__BackingField:
     Cooldown: 3
+  <Sound>k__BackingField:
+    Guid:
+      Data1: -1161607549
+      Data2: 1230470782
+      Data3: 1794411193
+      Data4: 872834452
+    Path: event:/Sfx/Shotgun

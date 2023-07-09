@@ -14,6 +14,10 @@ namespace Gmtk23.Player
 
         public CelAnimator Animator { get; private set; }
 
+        public SpriteRenderer Sprite { get; private set; }
+
+        private Rigidbody2D _rb;
+
         public PlayerStats Stats => _stats;
         private PlayerStats _stats;
 
@@ -26,12 +30,23 @@ namespace Gmtk23.Player
 
         private bool _canTakeDamage = true;
 
+        [SerializeField]
+        private FMODUnity.EventReference _flySound;
+
+        [SerializeField]
+        private FMODUnity.EventReference _hitSound;
+
+        [SerializeField]
+        private FMODUnity.EventReference _deathSound;
+
         private void Awake()
         {
             StateMachine = new PlayerStateMachine(this, _data);
             Animator = GetComponent<CelAnimator>();
             _stats = _data.Stats;
             _coll = GetComponent<PlayerCollision>();
+            Sprite = GetComponent<SpriteRenderer>();
+            _rb = GetComponent<Rigidbody2D>();
 
             _stats.lives = DifficultyManager.Instance.GameDifficulty switch
             {
@@ -80,6 +95,11 @@ namespace Gmtk23.Player
             _velocity = new Vector2(Velocity.x, newVel);
         }
 
+        public void FlySound()
+        {
+            AudioManager.Instance.PlayOneShot(_flySound);
+        }
+
         public void DeductLives()
         {
             if (!_canTakeDamage)
@@ -89,10 +109,28 @@ namespace Gmtk23.Player
             _stats.lives--;
         }
 
+        public void AddVelocityY(float vel) => _velocity.y += vel;
+
+        public void DeathSound()
+        {
+            AudioManager.Instance.PlayOneShot(_deathSound);
+        }
+
         private IEnumerator TakeDamage()
         {
             _canTakeDamage = false;
-            yield return Helpers.GetWait(0.5f);
+            AudioManager.Instance.PlayOneShot(_hitSound);
+
+            if (_stats.lives > 1)
+            {
+                for (var i = 0; i < 5; i++)
+                {
+                    Sprite.enabled = !Sprite.enabled;
+                    yield return Helpers.GetWait(0.1f);
+                }
+            }
+
+            Sprite.enabled = true;
             _canTakeDamage = true;
         }
 

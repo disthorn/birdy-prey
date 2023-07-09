@@ -16,3 +16,10 @@ MonoBehaviour:
   <DifficultyMultiplier>k__BackingField: 0.04
   <Stats>k__BackingField:
     Cooldown: 2
+  <Sound>k__BackingField:
+    Guid:
+      Data1: 274493419
+      Data2: 1204809465
+      Data3: 1386400188
+      Data4: -173916772
+    Path: event:/Sfx/Rifle

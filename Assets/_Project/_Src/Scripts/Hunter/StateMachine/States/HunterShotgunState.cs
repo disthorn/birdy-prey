@@ -49,10 +49,14 @@ namespace Gmtk23.Hunter
             )
                 yield break;
 
+            _controller.SetSound(_controller.ActiveData.Sound);
+
             var shotAmount = 8;
 
             var targetPos = new Vector3[shotAmount];
             var shots = new GameObject[shotAmount];
+
+            _controller.Invoke(nameof(_controller.GunshotSound), 0.3f);
 
             shots[0] = _pool.Get();
             shots[0].transform.position = _controller.Player.transform.position;

@@ -8,8 +8,12 @@ namespace Gmtk23
         [SerializeField]
         private GameDifficulty _difficulty;
 
+        [SerializeField]
+        private FMODUnity.EventReference _reference;
+
         public void OnGameStarted()
         {
+            AudioManager.Instance.PlayOneShot(_reference);
             DifficultyManager.Instance.SetGameDifficulty(_difficulty);
             SceneManager.Instance.LoadScene(1);
         }

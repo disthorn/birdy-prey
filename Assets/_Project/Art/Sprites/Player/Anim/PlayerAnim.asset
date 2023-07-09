@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animations:
   - {fileID: 11400000, guid: 307a389f54fa1d5478a217f91a62bbeb, type: 2}
+  - {fileID: 11400000, guid: 2c1b4278b048c9a4f933177d5df07315, type: 2}

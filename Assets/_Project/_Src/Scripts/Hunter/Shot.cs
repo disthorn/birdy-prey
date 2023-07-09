@@ -13,6 +13,8 @@ namespace Gmtk23.Hunter
 
         private BoxCollider2D _coll;
 
+        private HunterController _hunter;
+
         public bool IsFiring { get; private set; }
 
         [SerializeField]
@@ -20,14 +22,13 @@ namespace Gmtk23.Hunter
 
         private IObjectPool<GameObject> _pool;
 
-        private float _startTime;
-
         private void Awake()
         {
             _anim = GetComponent<CelAnimator>();
             _sprite = GetComponent<SpriteRenderer>();
             _sprite.enabled = false;
             _coll = GetComponent<BoxCollider2D>();
+            _hunter = GameObject.FindGameObjectWithTag("Hunter").GetComponent<HunterController>();
 
             _collisions = new List<Collider2D>();
         }
@@ -40,20 +41,13 @@ namespace Gmtk23.Hunter
             _anim.enabled = true;
             IsFiring = true;
             _anim.Play("ShotActivate");
-            _startTime = Time.time;
         }
 
         private void OnShot()
         {
             _coll.Overlap(_collisions);
 
-            foreach (var coll in _collisions)
-            {
-                if (coll.CompareTag("Player"))
-                {
-                    coll.GetComponent<Player.PlayerController>().DeductLives();
-                }
-            }
+            _hunter.HitPlayer(_collisions);
 
             IsFiring = false;
             _anim.enabled = false;

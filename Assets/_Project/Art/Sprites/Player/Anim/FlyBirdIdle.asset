@@ -26,8 +26,8 @@ MonoBehaviour:
       _eventName: 
   - _sprite: {fileID: -1636767175, guid: 1fa1df6eeafa1294da41e688ce2021c2, type: 3}
     _event:
-      _sendEvent: 0
-      _eventName: 
+      _sendEvent: 1
+      _eventName: FlySound
   - _sprite: {fileID: -1707508464, guid: 1fa1df6eeafa1294da41e688ce2021c2, type: 3}
     _event:
       _sendEvent: 0

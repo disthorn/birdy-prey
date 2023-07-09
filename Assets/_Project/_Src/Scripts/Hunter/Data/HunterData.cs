@@ -14,6 +14,9 @@ namespace Gmtk23.Hunter
         [field: SerializeField]
         public HunterStats Stats { get; private set; }
 
+        [field: SerializeField]
+        public FMODUnity.EventReference Sound { get; private set; }
+
         [System.Serializable]
         public struct HunterStats
         {

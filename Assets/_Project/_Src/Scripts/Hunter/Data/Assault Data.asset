@@ -12,7 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71fd3e0511544bd483b2a8dfe8727529, type: 3}
   m_Name: Assault Data
   m_EditorClassIdentifier: 
-  <MaxAmmo>k__BackingField: 33
+  <MaxAmmo>k__BackingField: 23
   <DifficultyMultiplier>k__BackingField: 0.01
   <Stats>k__BackingField:
     Cooldown: 1
+  <Sound>k__BackingField:
+    Guid:
+      Data1: -110314507
+      Data2: 1290206440
+      Data3: 1960102304
+      Data4: 534946251
+    Path: event:/Sfx/Assault

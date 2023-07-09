@@ -57,6 +57,8 @@ namespace Gmtk23.Hunter
             )
                 yield break;
 
+            _controller.SetSound(_controller.ActiveData.Sound);
+
             if (_controller.ShotCount < 3)
             {
                 var playerTransform = _controller.Player.transform.position;
@@ -70,6 +72,7 @@ namespace Gmtk23.Hunter
                 {
                     shots[i] = _pool.Get();
                     shots[i].transform.position = targetPos[i];
+                    _controller.Invoke(nameof(_controller.GunshotSound), 0.4f);
                     shots[i].GetComponent<Shot>().Shoot();
                     _controller.SubtractAmmo();
                     yield return Helpers.GetWait(0.1f);
@@ -83,12 +86,17 @@ namespace Gmtk23.Hunter
 
                 shot.transform.position = targetPos;
 
+                _controller.Invoke(nameof(_controller.GunshotSound), 0.2f);
+
                 shot.GetComponent<Shot>().Shoot();
 
                 _controller.SubtractAmmo();
             }
 
             _controller.AddToShotCount();
+
+            if (_controller.ShotCount == 3)
+                yield return Helpers.GetWait(0.5f);
 
             if (
                 _controller.Player.StateMachine.State != _controller.Player.StateMachine.DeathState

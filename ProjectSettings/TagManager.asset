@@ -8,6 +8,8 @@ TagManager:
   - Settings
   - Default
   - DifficultySelect
+  - Hunter
+  - Tryagain
   layers:
   - Default
   - TransparentFX

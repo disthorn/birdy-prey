@@ -1,5 +1,6 @@
-using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -40,6 +41,8 @@ namespace Gmtk23.Hunter
 
         public int ShotCount { get; private set; }
 
+        public FMODUnity.EventReference Sound { get; private set; }
+
         private void Awake()
         {
             RifleStats = RifleData.Stats;
@@ -58,6 +61,19 @@ namespace Gmtk23.Hunter
                 .GetComponent<Player.PlayerController>();
 
             DifficultyManager.Instance.DifficultyChanged += CalculateCooldown;
+        }
+
+        public void HitPlayer(IEnumerable<Collider2D> collisions)
+        {
+            if (collisions.Any(coll => coll.CompareTag("Player")))
+            {
+                Player.DeductLives();
+            }
+        }
+
+        public void GunshotSound()
+        {
+            AudioManager.Instance.PlayOneShot(Sound);
         }
 
         private void CalculateCooldown(DifficultyEventArgs args)
@@ -110,5 +126,7 @@ namespace Gmtk23.Hunter
         public void SetAmmo(int ammo) => Ammo = ammo;
 
         public void SetCooldown(float cooldown) => Cooldown = cooldown;
+
+        public void SetSound(FMODUnity.EventReference sound) => Sound = sound;
     }
 }

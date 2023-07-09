@@ -55,6 +55,8 @@ namespace Gmtk23.Hunter
             )
                 yield break;
 
+            _controller.SetSound(_controller.ActiveData.Sound);
+
             Vector3 targetPos;
 
             var shot = _pool.Get();
@@ -71,6 +73,8 @@ namespace Gmtk23.Hunter
             }
 
             shot.transform.position = targetPos;
+
+            _controller.Invoke(nameof(_controller.GunshotSound), 0.4f);
 
             shot.GetComponent<Shot>().Shoot();
 

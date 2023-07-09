@@ -46,12 +46,20 @@ namespace Gmtk23.Player
 
             var rayOrigin = dir == 1 ? right : left;
 
-            var hit = Physics2D.Raycast(rayOrigin, Vector2.right * dir, _skinWidth, _collisionMask);
+            for (int i = 0; i < 2; i++)
+            {
+                var hit = Physics2D.Raycast(
+                    i == 0 ? right : left,
+                    i == 0 ? Vector2.right : Vector2.left,
+                    _skinWidth,
+                    _collisionMask
+                );
 
-            if (!hit)
-                return;
+                if (!hit)
+                    return;
 
-            velocity.x = 0;
+                velocity.x = -hit.distance;
+            }
         }
 
         public void Vertical(ref Vector2 velocity)
@@ -62,12 +70,26 @@ namespace Gmtk23.Player
 
             var rayOrigin = dir == 1 ? top : bottom;
 
-            var hit = Physics2D.Raycast(rayOrigin, Vector2.up * dir, _skinWidth, _collisionMask);
+            for (int i = 0; i < 2; i++)
+            {
+                var hit = Physics2D.Raycast(
+                    i == 0 ? top : bottom,
+                    i == 0 ? Vector2.up : Vector2.down,
+                    _skinWidth,
+                    _collisionMask
+                );
 
-            if (!hit)
-                return;
+                if (!hit)
+                    return;
 
-            velocity.y = 0;
+                velocity.y = -hit.distance;
+            }
+            // var hit = Physics2D.Raycast(rayOrigin, Vector2.up * dir, _skinWidth, _collisionMask);
+
+            // if (!hit)
+            //     return;
+            //
+            // velocity.y = 0;
         }
 
         // public void HorizontalCollision(ref Vector2 velocity)

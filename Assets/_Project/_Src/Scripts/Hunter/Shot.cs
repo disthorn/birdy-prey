@@ -20,6 +20,8 @@ namespace Gmtk23.Hunter
 
         private IObjectPool<GameObject> _pool;
 
+        private float _startTime;
+
         private void Awake()
         {
             _anim = GetComponent<CelAnimator>();
@@ -38,6 +40,7 @@ namespace Gmtk23.Hunter
             _anim.enabled = true;
             IsFiring = true;
             _anim.Play("ShotActivate");
+            _startTime = Time.time;
         }
 
         private void OnShot()

@@ -14,9 +14,15 @@ namespace Gmtk23
             Manager.sceneUnloaded += OnSceneUnloaded;
         }
 
+        public void LoadScene(int index)
+        {
+            Manager.LoadScene(index);
+        }
+
         private void OnSceneUnloaded(Scene scene)
         {
             DifficultyManager.Instance.StopDifficultyRise();
+            DifficultyManager.Instance.ResetEvent();
         }
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode loadSceneMode)

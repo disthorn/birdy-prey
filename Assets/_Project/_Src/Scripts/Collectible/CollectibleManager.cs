@@ -15,6 +15,8 @@ namespace Gmtk23
         [SerializeField]
         private GameObject _collectiblePrefab;
 
+        private float _cooldown = 5f;
+
         private void Start()
         {
             _pool = new ObjectPool<GameObject>(
@@ -32,11 +34,24 @@ namespace Gmtk23
 
         private void OnDifficultyChanged(DifficultyEventArgs args)
         {
-            if (!(args.Difficulty > 0.4f))
+            if (_cooldown <= 0.1f)
+            {
+                _cooldown = 0.1f;
+                DifficultyManager.Instance.DifficultyChanged -= OnDifficultyChanged;
                 return;
+            }
 
-            StartCoroutine(Appear());
-            DifficultyManager.Instance.DifficultyChanged -= OnDifficultyChanged;
+            switch (args.Difficulty)
+            {
+                case < 0.5f:
+                    return;
+                case 0.5f:
+                    StartCoroutine(Appear());
+                    _cooldown = 5f;
+                    break;
+            }
+
+            _cooldown -= 0.1f;
         }
 
         private GameObject CreateCollectible()
@@ -58,22 +73,20 @@ namespace Gmtk23
 
         private IEnumerator Appear()
         {
-            if (_player.State == Player.PlayerController.PlayerState.Dead)
+            if (_player.StateMachine.State == _player.StateMachine.DeathState)
                 yield break;
 
             var collectible = _pool.Get();
 
             var x = Random.Range(-8f, 8f);
 
-            var cooldown = Random.Range(2, 5);
-
             collectible.transform.position = new Vector3(x, -7, 0);
 
             collectible.GetComponent<Collectible>().Jump();
 
-            yield return Helpers.GetWait(cooldown);
+            yield return Helpers.GetWait(_cooldown);
 
-            if (_player.State != Player.PlayerController.PlayerState.Dead)
+            if (_player.StateMachine.State != _player.StateMachine.DeathState)
                 StartCoroutine(Appear());
         }
     }

@@ -27,6 +27,16 @@ namespace Gmtk23
             _rise = false;
         }
 
+        private void OnDisable()
+        {
+            ResetEvent();
+        }
+
+        public void ResetEvent()
+        {
+            DifficultyChanged = args => { };
+        }
+
         private IEnumerator CalculateDifficulty()
         {
             yield return Helpers.GetWait(3);
@@ -50,5 +60,12 @@ namespace Gmtk23
         }
 
         public float Difficulty;
+    }
+
+    public enum GameDifficulty
+    {
+        Easy,
+        Medium,
+        Hard
     }
 }

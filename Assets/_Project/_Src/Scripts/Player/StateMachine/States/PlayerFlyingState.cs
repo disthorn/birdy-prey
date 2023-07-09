@@ -15,22 +15,12 @@ namespace Gmtk23.Player
         {
             base.Update();
 
+            _controller.SetVelocity(_input.MoveInputNorm * _data.MoveSpeed);
+
             if (_controller.Stats.lives == 0)
             {
                 _stateMachine.ChangeState(_stateMachine.DeathState);
             }
-        }
-
-        public override void FixedUpdate()
-        {
-            base.FixedUpdate();
-
-            Move();
-        }
-
-        private void Move()
-        {
-            _controller.SetVelocity(_input.MoveInputNorm * _data.MoveSpeed);
         }
     }
 }

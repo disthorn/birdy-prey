@@ -1,3 +1,4 @@
+using System.Collections;
 using CelAnimation;
 using UnityEngine;
 
@@ -8,7 +9,7 @@ namespace Gmtk23.Player
         [SerializeField]
         private PlayerData _data;
 
-        private PlayerStateMachine _stateMachine;
+        public PlayerStateMachine StateMachine { get; private set; }
 
         public CelAnimator Animator { get; private set; }
 
@@ -22,31 +23,24 @@ namespace Gmtk23.Player
 
         private PlayerCollision _coll;
 
+        private bool _canTakeDamage = true;
+
         private void Awake()
         {
-            _stateMachine = new PlayerStateMachine(this, _data);
+            StateMachine = new PlayerStateMachine(this, _data);
             Animator = GetComponent<CelAnimator>();
             _stats = _data.Stats;
             _coll = GetComponent<PlayerCollision>();
-
-            State = PlayerState.Alive;
         }
 
         private void Update()
         {
-            _stateMachine.State.Update();
+            StateMachine.State.Update();
+
+            if (_stats.lives < 0)
+                _stats.lives = 0;
 
             Move();
-
-            if (Stats.lives <= 0)
-            {
-                State = PlayerState.Dead;
-            }
-        }
-
-        private void FixedUpdate()
-        {
-            _stateMachine.State.FixedUpdate();
         }
 
         private void Move()
@@ -77,14 +71,22 @@ namespace Gmtk23.Player
             _velocity = new Vector2(Velocity.x, newVel);
         }
 
-        public void DeductLives() => _stats.lives--;
+        public void DeductLives()
+        {
+            if (!_canTakeDamage)
+                return;
+
+            StartCoroutine(TakeDamage());
+            _stats.lives--;
+        }
+
+        private IEnumerator TakeDamage()
+        {
+            _canTakeDamage = false;
+            yield return Helpers.GetWait(0.5f);
+            _canTakeDamage = true;
+        }
 
         public void AddScore() => _stats.score++;
-
-        public enum PlayerState
-        {
-            Alive,
-            Dead
-        }
     }
 }

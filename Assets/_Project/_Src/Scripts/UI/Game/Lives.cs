@@ -70,15 +70,25 @@ namespace Gmtk23
                             _images[0].sprite = _lifeOutSprite;
                             break;
                         case 3:
+                            _images[0].sprite = _lifeOutSprite;
                             _images[1].sprite = _lifeOutSprite;
                             break;
                         case 2:
+                            _images[0].sprite = _lifeOutSprite;
+                            _images[1].sprite = _lifeOutSprite;
                             _images[2].sprite = _lifeOutSprite;
                             break;
                         case 1:
+                            _images[0].sprite = _lifeOutSprite;
+                            _images[1].sprite = _lifeOutSprite;
+                            _images[2].sprite = _lifeOutSprite;
                             _images[3].sprite = _lifeOutSprite;
                             break;
                         case 0:
+                            _images[0].sprite = _lifeOutSprite;
+                            _images[1].sprite = _lifeOutSprite;
+                            _images[2].sprite = _lifeOutSprite;
+                            _images[3].sprite = _lifeOutSprite;
                             _images[4].sprite = _lifeOutSprite;
                             break;
                     }
@@ -90,12 +100,18 @@ namespace Gmtk23
                             _images[0].sprite = _lifeOutSprite;
                             break;
                         case 2:
+                            _images[0].sprite = _lifeOutSprite;
                             _images[1].sprite = _lifeOutSprite;
                             break;
                         case 1:
+                            _images[0].sprite = _lifeOutSprite;
+                            _images[1].sprite = _lifeOutSprite;
                             _images[2].sprite = _lifeOutSprite;
                             break;
                         case 0:
+                            _images[0].sprite = _lifeOutSprite;
+                            _images[1].sprite = _lifeOutSprite;
+                            _images[2].sprite = _lifeOutSprite;
                             _images[3].sprite = _lifeOutSprite;
                             break;
                     }
@@ -107,9 +123,12 @@ namespace Gmtk23
                             _images[0].sprite = _lifeOutSprite;
                             break;
                         case 1:
+                            _images[0].sprite = _lifeOutSprite;
                             _images[1].sprite = _lifeOutSprite;
                             break;
                         case 0:
+                            _images[0].sprite = _lifeOutSprite;
+                            _images[1].sprite = _lifeOutSprite;
                             _images[2].sprite = _lifeOutSprite;
                             break;
                     }

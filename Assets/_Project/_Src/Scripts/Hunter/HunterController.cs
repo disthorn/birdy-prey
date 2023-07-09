@@ -10,7 +10,19 @@ namespace Gmtk23.Hunter
         public Player.PlayerController Player { get; private set; }
 
         [field: SerializeField]
-        public float ShootCooldown { get; private set; }
+        public HunterData ActiveData { get; private set; }
+
+        [field: SerializeField]
+        public HunterData RifleData { get; private set; }
+
+        [field: SerializeField]
+        public HunterData ShotgunData { get; private set; }
+
+        [field: SerializeField]
+        public HunterData AssaultData { get; private set; }
+
+        [field: SerializeField]
+        public float Cooldown { get; private set; }
 
         [SerializeField]
         private GameObject _shot;
@@ -19,21 +31,48 @@ namespace Gmtk23.Hunter
 
         private HunterStateMachine _stateMachine;
 
+        public HunterData.HunterStats RifleStats;
+        public HunterData.HunterStats ShotgunStats;
+        public HunterData.HunterStats AssaultStats;
+
+        [field: SerializeField]
+        public int Ammo { get; private set; }
+
         public int ShotCount { get; private set; }
 
-        private IEnumerator Start()
+        private void Awake()
+        {
+            RifleStats = RifleData.Stats;
+            ShotgunStats = ShotgunData.Stats;
+            AssaultStats = AssaultData.Stats;
+
+            _pool = new ObjectPool<GameObject>(CreateShot, OnTakeShotFromPool, OnReturnShotToPool);
+
+            _stateMachine = new HunterStateMachine(this, _pool);
+        }
+
+        private void Start()
         {
             Player = GameObject
                 .FindGameObjectWithTag("Player")
                 .GetComponent<Player.PlayerController>();
 
-            _pool = new ObjectPool<GameObject>(CreateShot, OnTakeShotFromPool, OnReturnShotToPool);
+            DifficultyManager.Instance.DifficultyChanged += CalculateCooldown;
+        }
 
-            _stateMachine = new HunterStateMachine(this, _pool);
+        private void CalculateCooldown(DifficultyEventArgs args)
+        {
+            if (Cooldown <= 0.1f)
+            {
+                Cooldown = 0.1f;
+            }
 
-            yield return Helpers.GetWait(2);
+            Cooldown -= ActiveData.DifficultyMultiplier;
+        }
 
-            StartCoroutine(_stateMachine.State.Shoot());
+        private void Update()
+        {
+            _stateMachine.State.Update();
         }
 
         private GameObject CreateShot()
@@ -58,6 +97,18 @@ namespace Gmtk23.Hunter
             StartCoroutine(_stateMachine.State.Shoot());
         }
 
-        public void AddToShotCount() => ShotCount = ++ShotCount % 3;
+        public void SetActiveData(HunterData data) => ActiveData = data;
+
+        public void AddToShotCount() => ShotCount++;
+
+        public void ResetShotCount() => ShotCount = 0;
+
+        public void SubtractAmmo() => Ammo--;
+
+        public void SubtractAmmo(int amount) => Ammo -= amount;
+
+        public void SetAmmo(int ammo) => Ammo = ammo;
+
+        public void SetCooldown(float cooldown) => Cooldown = cooldown;
     }
 }

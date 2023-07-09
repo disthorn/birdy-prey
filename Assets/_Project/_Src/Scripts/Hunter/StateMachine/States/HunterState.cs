@@ -26,7 +26,11 @@ namespace Gmtk23.Hunter
             yield return null;
         }
 
-        public virtual void Enter() { }
+        public virtual void Enter()
+        {
+            _controller.ResetShotCount();
+            _controller.StartCoroutine(Shoot());
+        }
 
         public virtual void Exit() { }
 

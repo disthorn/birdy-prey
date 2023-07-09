@@ -41,14 +41,43 @@ namespace Gmtk23
                 return;
             }
 
-            switch (args.Difficulty)
+            switch (DifficultyManager.Instance.GameDifficulty)
             {
-                case < 0.5f:
-                    return;
-                case 0.5f:
-                    StartCoroutine(Appear());
-                    _cooldown = 5f;
+                case GameDifficulty.Easy:
+                    switch (args.Difficulty)
+                    {
+                        case < 0.25f:
+                            return;
+                        case 0.25f:
+                            StartCoroutine(Appear());
+                            _cooldown = 5f;
+                            break;
+                    }
                     break;
+                case GameDifficulty.Medium:
+                    switch (args.Difficulty)
+                    {
+                        case < 0.5f:
+                            return;
+                        case 0.5f:
+                            StartCoroutine(Appear());
+                            _cooldown = 5f;
+                            break;
+                    }
+                    break;
+                case GameDifficulty.Hard:
+                    switch (args.Difficulty)
+                    {
+                        case < 1f:
+                            return;
+                        case 1f:
+                            StartCoroutine(Appear());
+                            _cooldown = 5f;
+                            break;
+                    }
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
             }
 
             _cooldown -= 0.1f;

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using CelAnimation;
 using UnityEngine;
@@ -31,6 +32,14 @@ namespace Gmtk23.Player
             Animator = GetComponent<CelAnimator>();
             _stats = _data.Stats;
             _coll = GetComponent<PlayerCollision>();
+
+            _stats.lives = DifficultyManager.Instance.GameDifficulty switch
+            {
+                GameDifficulty.Easy => 5,
+                GameDifficulty.Medium => 4,
+                GameDifficulty.Hard => 3,
+                _ => throw new ArgumentOutOfRangeException()
+            };
         }
 
         private void Update()

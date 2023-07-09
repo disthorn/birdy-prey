@@ -20,13 +20,13 @@ MonoBehaviour:
     Data4: 726912386
   Banks:
   - {fileID: -2867227792382613964}
-  IsStream: 1
+  IsStream: 0
   Is3D: 0
   IsOneShot: 1
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 302045
+  Length: 0
 --- !u!114 &-2867227792382613964
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42,10 +42,10 @@ MonoBehaviour:
   Path: Assets/_Project/Audio/FMOD/Gmtk23/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638244682334265572
+  lastModified: 638244725637074014
   FileSizes:
   - Name: Desktop
-    Value: 3788960
+    Value: 1798
   Exists: 1
 --- !u!114 &11400000
 MonoBehaviour:
@@ -69,7 +69,7 @@ MonoBehaviour:
   - {fileID: -2867227792382613964}
   StringsBanks:
   - {fileID: 7666150370873725966}
-  cacheTime: 638244682334290699
+  cacheTime: 638244725637094141
   cacheVersion: 131605
 --- !u!114 &7666150370873725966
 MonoBehaviour:
@@ -86,7 +86,7 @@ MonoBehaviour:
   Path: Assets/_Project/Audio/FMOD/Gmtk23/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638244682334290699
+  lastModified: 638244725637094141
   FileSizes:
   - Name: Desktop
     Value: 794

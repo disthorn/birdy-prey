@@ -20,8 +20,10 @@ namespace Gmtk23
         {
             _canvasGroup.alpha = 0;
             _canvasGroup.interactable = false;
+            _canvasGroup.blocksRaycasts = false;
             _settingsCanvasGroup.alpha = 1;
             _settingsCanvasGroup.interactable = true;
+            _settingsCanvasGroup.blocksRaycasts = true;
         }
     }
 }

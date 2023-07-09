@@ -9,6 +9,9 @@ namespace Gmtk23
         [field: SerializeField]
         public float Difficulty { get; private set; }
 
+        [field: SerializeField]
+        public GameDifficulty GameDifficulty { get; private set; }
+
         private bool _rise;
 
         public delegate void DifficultyEventHandler(DifficultyEventArgs args);
@@ -17,12 +20,14 @@ namespace Gmtk23
 
         public void StartDifficultyRise()
         {
+            Difficulty = 0;
             StartCoroutine(CalculateDifficulty());
             _rise = true;
         }
 
         public void StopDifficultyRise()
         {
+            Difficulty = 0;
             StopAllCoroutines();
             _rise = false;
         }
@@ -30,6 +35,11 @@ namespace Gmtk23
         private void OnDisable()
         {
             ResetEvent();
+        }
+
+        public void SetGameDifficulty(GameDifficulty diff)
+        {
+            GameDifficulty = diff;
         }
 
         public void ResetEvent()
@@ -41,7 +51,13 @@ namespace Gmtk23
         {
             yield return Helpers.GetWait(3);
 
-            Difficulty += 0.1f;
+            Difficulty += GameDifficulty switch
+            {
+                GameDifficulty.Easy => 0.05f,
+                GameDifficulty.Medium => 0.1f,
+                GameDifficulty.Hard => 0.2f,
+                _ => throw new ArgumentOutOfRangeException()
+            };
 
             DifficultyChanged?.Invoke(new DifficultyEventArgs(Difficulty));
 

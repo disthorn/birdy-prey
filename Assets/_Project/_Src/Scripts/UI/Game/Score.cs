@@ -1,5 +1,6 @@
 using System;
 using Gmtk23.Player;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,12 +8,12 @@ namespace Gmtk23
 {
     public sealed class Score : MonoBehaviour
     {
-        private Text _text;
         private PlayerController _player;
+        private TMP_Text _text;
 
         private void Awake()
         {
-            _text = GetComponent<Text>();
+            _text = GetComponent<TMP_Text>();
             _player = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
         }
 
